@@ -1,0 +1,21 @@
+# Build output
+/target/
+*.exe
+*.pdb
+
+# Editors
+.vscode/
+.idea/
+.vs/
+*.swp
+
+# Windows and macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local settings and logs
+.env
+.env.*
+.claude/
+*.log

@@ -1,0 +1,29 @@
+[package]
+name = "code-stats"
+version = "0.1.0"
+edition = "2024"
+description = "A small desktop app that counts lines, characters and comments in a folder of code"
+license = "PolyForm-Noncommercial-1.0.0"
+repository = "https://github.com/DPetersen257/Code-Stats"
+publish = false
+
+[dependencies]
+# The window. "glow" draws with OpenGL, which keeps the program small.
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "persistence", "accesskit", "system_fonts"] }
+# Only here to include the font that has the small arrows.
+egui = { version = "0.38.1", default-features = false, features = ["monochrome_emoji_fonts"] }
+egui_extras = { version = "0.38.1", default-features = false }
+# The Windows "choose a folder" dialog.
+rfd = "0.18"
+# Fast folder walking on several threads, with .gitignore support.
+ignore = "0.4.35"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[dev-dependencies]
+# Clicks through the window in the tests, without opening it.
+egui_kittest = "0.38.1"
