@@ -6,14 +6,9 @@ It handles about 60 file types, including Python, Java, Rust, C#, HTML, JavaScri
 
 ## Getting it
 
-There is no download yet, so build it yourself. Install [Rust](https://rustup.rs), then run these in this folder:
+Download `code-stats.exe` from the [latest release](https://github.com/DPetersen257/Code-Stats/releases/latest). It is one file with nothing to install, so put it wherever you like.
 
-```powershell
-cargo build --release
-.\target\release\code-stats.exe
-```
-
-The result is one file that you can copy anywhere.
+The first time you run it, Windows may warn that it doesn't recognize the app, because the file isn't signed. Choose **More info**, then **Run anyway**.
 
 ## Using it
 
@@ -36,10 +31,11 @@ The app remembers the folder and the skip list. It only reads files and never ch
 
 ## Changing it
 
-In this folder:
+You need [Rust](https://rustup.rs) and Microsoft's C++ build tools, which the Rust installer offers to add. In this folder:
 
 - `cargo run` builds and starts the app.
 - `cargo test` runs the checks.
+- `cargo build --release` makes the fast version, `target\release\code-stats.exe`.
 
 | File | What it does |
 | --- | --- |
@@ -49,6 +45,8 @@ In this folder:
 | `src/table.rs` | The table and its columns. |
 | `src/main.rs` | The window. |
 
+To publish a new version, change `version` in `Cargo.toml`, run `cargo check` so that `Cargo.lock` follows, and commit both. Then push a matching tag, such as `v0.2.0`. GitHub builds the app and adds it to the Releases page.
+
 ## License
 
-Free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Commercial use is not allowed.
+Free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Commercial use is not allowed. The libraries inside the app have their own licenses, listed in `third-party-licenses.txt` next to each download.
